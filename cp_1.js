@@ -5,24 +5,29 @@ const feedbackDisplay = document.getElementById('feedback-display');
 const commentsArea = document.getElementById('comments');
 const charCountDisplay = document.getElementById('char-count');
 
-commentsArea.addEventListener('input', () => {
-    const charCount = commentsArea.value.length;
-    charCountDisplay.textContent = ` Characters: ${charCount}`;
+feedbackForm.addEventListener('input', (event) => {
+    if (event.target.id === 'comments') {
+        const charCount = event.target.value.length;
+        charCountDisplay.textContent = ` Characters: ${charCount}`;
+    }
 });
 
-const handleTooltip = (inputId, tipId) => {
-    const input = document.getElementById(inputId);
-    const tip = document.getElementById(tipId);
-
-    if (input && tip) {
-        input.addEventListener('mouseover', () => { tip.style.display = 'block'; });
-        input.addEventListener('mouseout', () => { tip.style.display = 'none'; });
+// Step 4: Use Event Bubbling And Delegation To Manage Events From All Input Fields
+feedbackForm.addEventListener('mouseover', (event) => {
+    if (event.target.matches('#username, #email, #comments')) {
+        const tipId = event.target.id + '-tip';
+        const tip = document.getElementById(tipId);
+        if (tip) tip.style.display = 'block';
     }
-};
+});
 
-handleTooltip('username', 'username-tip');
-handleTooltip('email', 'email-tip');
-handleTooltip('comments', 'comments-tip');
+feedbackForm.addEventListener('mouseout', (event) => {
+    if (event.target.matches('#username, #email, #comments')) {
+        const tipId = event.target.id + '-tip';
+        const tip = document.getElementById(tipId);
+        if (tip) tip.style.display = 'none';
+    }
+});
 
 feedbackForm.addEventListener('submit', (event) => {
     event.preventDefault();
