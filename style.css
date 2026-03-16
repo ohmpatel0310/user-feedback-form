@@ -1,0 +1,93 @@
+:root {
+    --dark-chocolate: #3e2723;
+    --milk-chocolate: #5d4037;
+    --cream: #fff8e1;
+    --accent-orange: #ffab91; 
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--cream);
+    color: var(--dark-chocolate);
+    margin: 0;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.5s ease;
+}
+
+body.active {
+    background-color: var(--milk-chocolate);
+}
+
+.container {
+    max-width: 500px;
+    width: 90%;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border: 4px solid var(--dark-chocolate);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: var(--dark-chocolate);
+    margin-top: 0;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.tooltip {
+    background-color: var(--dark-chocolate);
+    color: var(--cream);
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-top: 4px;
+    position: absolute;
+    z-index: 10;
+    width: max-content;
+    max-width: 250px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--milk-chocolate);
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+input:hover, textarea:hover {
+    border-color: var(--accent-orange);
+    outline: 2px solid var(--accent-orange);
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--dark-chocolate);
+    color: var(--cream);
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--milk-chocolate);
+}
