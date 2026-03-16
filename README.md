@@ -1,0 +1,2 @@
+# User Feedback Form
+This is an interactive feedback form built with HTML, CSS, and JavaScript. It features a chocolate-themed design, real-time character counting, tooltip hints on hover, form validation, event delegation and bubbling, and dynamic display of submitted feedback entries.
